@@ -1,4 +1,4 @@
-# Bottling Line Monitor
+# Bottling Line Monitor (Micro850, Ignition Perspective, MySQL)
 
 A simulated bottling line: PLC logic on a Micro850, an Ignition Perspective operator screen, and production logging to MySQL.
 
@@ -91,9 +91,12 @@ The Transaction Group inserts a new row in the SQL table whenever a value change
 
 ## Files
 
-- `CCW_2026-11-23_2255.zip`: Ignition project export
-- `IgnitionProject.ccwarc`: CCW project export
+- `IgnitionProject.zip`: Ignition project export
+- `CCW Project.ccwarc`: CCW project export
+
+## How to run it
+
 
 ## Credits
 
-Built and tested by me. I used AI for planning and troubleshooting.
+Built and tested by me. I wrote the ladder logic, built the Perspective screen, and configured the Transaction Group and built the SQL table. I used AI for planning and troubleshooting.
