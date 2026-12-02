@@ -61,7 +61,6 @@ CREATE TABLE bottle_factory (
 );
 ```
 
-*[1-2 sentences: a Transaction Group inserts a new row whenever a monitored value changes.]*
 The Transaction Group inserts a new row in the SQL table whenever a value changes.
 
 ![Logged rows](https://github.com/user-attachments/assets/efc786cb-c3ed-4114-b46d-a52fcb8ed8f1)
