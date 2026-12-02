@@ -4,33 +4,36 @@ A simulated bottling line: PLC logic on a Micro850, an Ignition Perspective oper
 
 ![Line running](https://github.com/user-attachments/assets/e93d458a-b6fa-46ea-ac54-e3ee3ac04de6)
 
-*[One sentence: what it does. Example: counts bottles into dozens, cases, and batches, stops and latches a fault on a jam, and logs every change to a database.]*
+The purpose of this monitor is to count bottles into individual bottles, cases (12 bottles) and batches (4 cases). It stops and latches a fault when a jam is detected, and it logs every change in a MySQL database.
 
 ## How it fits together
 
-CCW Micro800 simulator → EtherNet/IP → Ignition → Perspective screen + Transaction Group → MySQL
+The Connected Components Workbench Micro850 Simulator connects to the Ignition Gateway via IP, allowing for the creation and launching of the Perspective screen. With the Transaction Group,
+it allows select tags to connect and work with MySQL.
 
-<!-- Add the architecture diagram here once you've made it:
-![Architecture diagram](URL-after-uploading) -->
+## Tools Used
 
-## Tools
-
-- Connected Components Workbench (Standard) with the Micro800 simulator, Micro850 controller
+- Connected Components Workbench with the Micro850 simulator
 - Ignition 8.3 (trial mode), Perspective module
-- MySQL 8.0, MySQL Workbench
-- Everything ran in one Windows 11 virtual machine
+- MySQL 8.0 and MySQL Workbench
+- Everything run in a Windows 11 virtual machine
 
 ## PLC logic (CCW, ladder)
 
 *[3-5 short bullets in your words: seal-in, jam detection, counters, resets, HMI bits.]*
+- Seal-in start circuit
+- Multiple CTUs for bottles, batches and cases
+- Reset circuits
+- HMI variables in either series or parallel with the PLC inputs for use with the Perspective screen
+- Jam detection
 
 ![Start/stop and jam rungs](https://github.com/user-attachments/assets/42552417-c502-47e1-a3d5-54a806124141)
 
-*Jam fault: if the jam sensor stays on for 5 seconds while the conveyor runs, the fault latches and stops the line. Stop clears it.*
+*Jam fault: if the jam sensor stays on for 5 seconds while the conveyor runs, the fault latches and stops the line. Stop clears the fault.*
 
 ![Counters](https://github.com/user-attachments/assets/d26e20a3-81a3-4ea6-8eac-34c656e3d251)
 
-*Counter cascade: 12 bottles per case, 4 cases per batch, plus a net total that only clears on Complete Reset.*
+*Counters: 12 bottles per case, 4 cases per batch, plus a net total that only clears on Complete Reset.*
 
 ## Operator screen (Ignition Perspective)
 
@@ -59,6 +62,7 @@ CREATE TABLE bottle_factory (
 ```
 
 *[1-2 sentences: a Transaction Group inserts a new row whenever a monitored value changes.]*
+The Transaction Group inserts a new row in the SQL table whenever a value changes.
 
 ![Logged rows](https://github.com/user-attachments/assets/efc786cb-c3ed-4114-b46d-a52fcb8ed8f1)
 
