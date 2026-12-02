@@ -37,7 +37,7 @@ The Connected Components Workbench Micro850 simulator connects to the Ignition G
 
 ![Jam state](https://github.com/user-attachments/assets/09b28376-b504-424d-bb10-4addfe297227)
 
-*[Jam state: the fault has latched, the conveyor has stopped, and the JAM light is on.]*
+*Jam state: the fault has latched, the conveyor has stopped, and the JAM light is on.*
 
 The start button will start the system, and flip the red stopped light to the green running light, and the stop button will stop the system and flip to the red stopped light.
 The bottle counter counts bottles, up to 12, and then automatically resets and raises the case counter by one. The case counter resets upon reaching 4 and counts 1 batch. The batch and net bottle counters do not automatically reset as they are there for historical purposes.
