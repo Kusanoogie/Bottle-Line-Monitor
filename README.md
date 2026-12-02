@@ -81,7 +81,7 @@ The Transaction Group inserts a new row in the SQL table whenever a value change
 ## Troubleshooting notes
 
 - Had a problem where the Transaction Group was logging every second, but I fixed it with an on-change trigger.
-- Python script errors in Ignition (unquoted tag paths, lowercase `true`, indentation)
+- Python script errors in Ignition (unquoted tag paths, lowercase `true`, indentation), fixed by correcting
 - Simulator fault 0xF000, fixed by re-downloading the program
 
 ## Known limitations
