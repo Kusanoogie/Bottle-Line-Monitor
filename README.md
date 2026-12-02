@@ -68,4 +68,38 @@ CREATE TABLE bottle_factory (
 
 *Rows logged while the jam fault was active (`IfJammed = 1`).*
 
-(keep the rest of your README from "Design decisions" down exactly as it is)
+
+## Design decisions
+
+*[Write each as "I did X because Y."]*
+- Latched jam fault
+- Auto-resetting dozen/case counters, non-resetting net and batch totals
+- HMI bits instead of writing to physical inputs (the simulator rejected those writes)
+- Transaction Group instead of Tag Historian
+
+## Troubleshooting notes
+
+- Counters not re-arming until each reset itself on its own Q output
+- Simulator rejecting writes to input points, fixed with HMI bits
+- Python script errors in Ignition (unquoted tag paths, lowercase `true`, indentation)
+- Simulator fault 0xF000, recovered by re-downloading the program
+- Transaction Group logging every second, fixed with an on-change trigger
+
+## Known limitations and next steps
+
+- Counters aren't retained, so counts reset on a controller restart
+- HMI pulse bits are cleared by an Ignition script, so a closed browser could leave one stuck. Clear them in the PLC instead.
+- Rows logged at a rollover can briefly show mixed values (for example, the case count has already gone up while bottles still shows 11)
+- The net total has no separate, protected reset
+- Next: alarms with history, a trend or history table from MySQL
+
+## Files
+
+- `ccw/`: CCW project
+- `ignition/`: Ignition project export
+- `sql/`: table creation script
+- `images/`: screenshots
+
+## Credits
+
+Built and tested by me. I used AI for planning and troubleshooting.
