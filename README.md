@@ -20,12 +20,11 @@ it allows select tags to connect and work with MySQL.
 
 ## PLC logic (CCW, ladder)
 
-*[3-5 short bullets in your words: seal-in, jam detection, counters, resets, HMI bits.]*
 - Seal-in start circuit
 - Multiple CTUs for bottles, batches and cases
 - Reset circuits
 - HMI variables in either series or parallel with the PLC inputs for use with the Perspective screen
-- Jam detection
+- Jam detection circuit
 
 ![Start/stop and jam rungs](https://github.com/user-attachments/assets/42552417-c502-47e1-a3d5-54a806124141)
 
@@ -45,7 +44,7 @@ it allows select tags to connect and work with MySQL.
 
 ![JAM button script](https://github.com/user-attachments/assets/9fae3955-ce2e-44d6-a065-ef4bedabb4bd)
 
-*Each button writes True to its HMI bit, waits, then writes False. START pulses for 0.5 seconds. JAM holds for 6 so the 5-second timer can trip.*
+*Each button writes True to its HMI bit, waits, then writes False. For example, START pulses for 0.5 seconds. JAM holds for 6 so the 5-second timer can trip.*
 
 ## Database logging (MySQL)
 
@@ -75,27 +74,15 @@ The Transaction Group inserts a new row in the SQL table whenever a value change
 
 ## Design decisions
 
-*[Write each as "I did X because Y."]*
-- Latched jam fault
-- Auto-resetting dozen/case counters, non-resetting net and batch totals
-- HMI bits instead of writing to physical inputs (the simulator rejected those writes)
-- Transaction Group instead of Tag Historian
+- Latched jam fault so the JAM light stays on to inform the operator
+- Auto-resetting dozen/case counters, the non-resetting net and batch totals are for historical records
+- HMI bits instead of writing to physical inputs, because the simulator rejected writes to inputs
+- Transaction Group for writing to my table. Had a problem where it was logging every second, but I fixed it with an on-change trigger.
 
 ## Troubleshooting notes
 
-- Counters not re-arming until each reset itself on its own Q output
-- Simulator rejecting writes to input points, fixed with HMI bits
 - Python script errors in Ignition (unquoted tag paths, lowercase `true`, indentation)
 - Simulator fault 0xF000, recovered by re-downloading the program
-- Transaction Group logging every second, fixed with an on-change trigger
-
-## Known limitations and next steps
-
-- Counters aren't retained, so counts reset on a controller restart
-- HMI pulse bits are cleared by an Ignition script, so a closed browser could leave one stuck. Clear them in the PLC instead.
-- Rows logged at a rollover can briefly show mixed values (for example, the case count has already gone up while bottles still shows 11)
-- The net total has no separate, protected reset
-- Next: alarms with history, a trend or history table from MySQL
 
 ## Files
 
