@@ -74,9 +74,9 @@ The Transaction Group inserts a new row in the SQL table whenever a value change
 ## Design decisions
 
 - Latched jam fault so the JAM light stays on to inform the operator
-- The dozen and case counters reset automatically, while the net and batch totals don't, so they work as historical records.
+- The bottle and case counters reset automatically, while the net and batch totals don't, so they work as historical records.
 - HMI bits instead of writing to physical inputs, because the simulator rejected writes to inputs
-- Transaction Group for writing to my table. 
+- Transaction Group for writing to my table without custom scripting. 
 
 ## Troubleshooting notes
 
