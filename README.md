@@ -96,6 +96,7 @@ The Transaction Group inserts a new row in the SQL table whenever a value change
 
 ## How to run it
 
+Import the CCW project, download it to the Micro850 sim, connect it to the Ignition gateway by creating a Device Connection, selecting the Allen-Bradley Micro800 Driver and entering the IP on the simulator during setup. Then you open the Ignition Designer and import the Ignition project there. Connect MySQL to the Gateway in Database Connections, and then in Designer, go to Transaction groups, and set the table name created with the SQL command above. 
 
 ## Credits
 
