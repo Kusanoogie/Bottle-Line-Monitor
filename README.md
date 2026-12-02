@@ -16,7 +16,7 @@ it allows select tags to connect and work with MySQL.
 - Connected Components Workbench with the Micro850 simulator
 - Ignition 8.3 (trial mode), Perspective module
 - MySQL 8.0 and MySQL Workbench
-- Everything run in a Windows 11 virtual machine
+- Everything was ran in a Windows 11 virtual machine
 
 ## PLC logic (CCW, ladder)
 
@@ -40,7 +40,8 @@ it allows select tags to connect and work with MySQL.
 
 *[Caption: jam state, conveyor stopped, jam light on.]*
 
-*[2-3 sentences: status lights, counters, buttons, how the buttons work.]*
+The start button will start the system, and flip the red stopped light to the green running light, and the stop button will stop the system and flip to the red STOPPED light.
+The bottle counter counts bottles, up to 12, and then automatically resets and raises the case counter by one. The case counter resets upon reaching 4 and counts 1 batch. The batch and net bottle counters do not automatically reset as they are there for historical purposes.
 
 ![JAM button script](https://github.com/user-attachments/assets/9fae3955-ce2e-44d6-a065-ef4bedabb4bd)
 
